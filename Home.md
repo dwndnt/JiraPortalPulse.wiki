@@ -1,108 +1,113 @@
 <html>
 <body>
-<!--StartFragment--><h1><span>JiraPortalPulse</span></h1><h3><span>One Workspace. Multiple Jira Portals. Unified Monitoring.</span></h3><p><span>JiraPortalPulse is an independently developed, locally hosted web application designed to consolidate and monitor issues from multiple Jira Cloud portals through a single unified interface.</span></p><p><span>The application addresses the inconvenience of navigating between separate Jira environments by providing a centralized place to retrieve, organize, search, and visualize relevant issue information.</span></p><p><span>Rather than replacing Jira's native capabilities, JiraPortalPulse acts as an independent monitoring layer that complements existing Jira Cloud environments.</span></p><div><hr></div><h2><span>Project Information</span></h2>
-Attribute | Description
+<!--StartFragment--><h1><span>JiraPortalPulse</span></h1><p><strong><span>Unified Jira Portal Monitoring</span></strong></p><p><span>JiraPortalPulse is an independently developed, locally hosted web application that consolidates Jira issues from multiple Jira Cloud portals into a single interface.</span></p><p><span>The application reduces the need to navigate between separate Jira environments by providing a centralized view of selected issues, their statuses, assignments, and other relevant information.</span></p><p><span>JiraPortalPulse uses configurable Jira connections and JQL queries to retrieve issue data. It then processes the returned records and presents them through a browser-based dashboard.</span></p><h2><span>Background</span></h2><p><span>The project started with a practical problem: monitoring issues across multiple Jira portals required repeatedly opening different environments and reviewing their contents separately.</span></p><p><span>Although each Jira portal provides its own issue tracking interface, switching between portals makes it harder to maintain a consolidated view.</span></p><p><span>JiraPortalPulse addresses this inconvenience with a lightweight application that brings selected issue information together in one local workspace.</span></p><p><span>The project is an independent personal initiative. Its creator determines its design, implementation, and development direction.</span></p><h2><span>Problem Statement</span></h2><p><span>Working with multiple Jira portals can introduce several challenges:</span></p><ul><li><p><strong><span>Fragmented information:</span></strong><span> Each portal maintains its own issue inventory.</span></p></li><li><p><strong><span>Repeated navigation:</span></strong><span> Users must switch between environments to review issues.</span></p></li><li><p><strong><span>Manual consolidation:</span></strong><span> Comparing information across portals requires additional effort.</span></p></li><li><p><strong><span>Inconsistent visibility:</span></strong><span> Different portal configurations can make consolidated monitoring difficult.</span></p></li><li><p><strong><span>Repetitive searches:</span></strong><span> Users may need to execute similar queries in separate environments.</span></p></li></ul><h2><span>Objectives</span></h2><p><span>JiraPortalPulse aims to:</span></p><ol start="1"><li><p><span>Consolidate selected issues from multiple Jira Cloud portals.</span></p></li><li><p><span>Provide a unified issue inventory.</span></p></li><li><p><span>Support configurable portal connections and JQL queries.</span></p></li><li><p><span>Normalize retrieved issue information.</span></p></li><li><p><span>Present issue data through a centralized dashboard.</span></p></li><li><p><span>Reduce repetitive navigation between Jira environments.</span></p></li><li><p><span>Maintain a modular foundation for future development.</span></p></li></ol><h2><span>Key Capabilities</span></h2><ul><li><p><span>Multi-portal Jira Cloud integration.</span></p></li><li><p><span>Portal-specific configuration.</span></p></li><li><p><span>Configurable JQL queries.</span></p></li><li><p><span>Issue retrieval and normalization.</span></p></li><li><p><span>Consolidated issue inventory.</span></p></li><li><p><span>Search and filtering.</span></p></li><li><p><span>Dashboard summaries and visualizations.</span></p></li><li><p><span>Local snapshot persistence.</span></p></li></ul><p><span>The exact behavior of each capability depends on the current application configuration and implementation.</span></p><h2><span>Scope</span></h2><p><span>JiraPortalPulse focuses on retrieving, organizing, and displaying Jira issue information.</span></p><p><span>It complements Jira rather than replacing it. Jira Cloud remains the authoritative system for issue management.</span></p><p><span>Unless a feature is explicitly implemented, JiraPortalPulse should not be assumed to support issue creation, editing, deletion, workflow transitions, or other write operations.</span></p><h2><span>Technology Overview</span></h2>
+Component | Technology
 -- | --
-Project Name | JiraPortalPulse
-Creator | Dewan
-GitHub | @dwndnt
-Repository | JiraPortalPulse
-Project Type | Independent Personal Software Project
-Application Type | Local Web Application
-Backend | Python / FastAPI
+Backend language | Python
+Web framework | FastAPI
+ASGI server | Uvicorn
 Frontend | HTML, CSS, JavaScript
 Visualization | Chart.js
-Integration | Jira Cloud REST API
-Deployment Model | Local-first
+External integration | Jira Cloud REST API
+Execution model | Local web application
 
-<div><hr></div><p><em><span>JiraPortalPulse — A simpler way to monitor multiple Jira environments through one local workspace.</span></em></p><p><span>Created independently by </span><strong><span>Dewan (@dwndnt)</span></strong><span>.</span></p><!--EndFragment-->
+<h2><span>Documentation</span></h2><ul><li><p><a href="System-Architecture"><span>System Architecture</span></a></p></li><li><p><a href="Features-&amp;-Functionalities"><span>Features &amp; Functionalities</span></a></p></li><li><p><a href="Technical-Documentation"><span>Technical Documentation</span></a></p></li><li><p><a href="Data-Management-&amp;-Processing"><span>Data Management &amp; Processing</span></a></p></li><li><p><a href="Security-&amp;-Privacy"><span>Security &amp; Privacy</span></a></p></li><li><p><a href="Installation-&amp;-Configuration"><span>Installation &amp; Configuration</span></a></p></li><li><p><a href="API-Reference"><span>API Reference</span></a></p></li><li><p><a href="Database-&amp;-Storage"><span>Database &amp; Storage</span></a></p></li><li><p><a href="Roadmap-&amp;-Limitations"><span>Roadmap &amp; Limitations</span></a></p></li><li><p><a href="Author"><span>Author</span></a></p></li></ul><!--EndFragment-->
 </body>
 </html># JiraPortalPulse
 
-### One Workspace. Multiple Jira Portals. Unified Monitoring.
+**Unified Jira Portal Monitoring**
 
-JiraPortalPulse is an independently developed, locally hosted web application designed to consolidate and monitor issues from multiple Jira Cloud portals through a single unified interface.
+JiraPortalPulse is an independently developed, locally hosted web application that consolidates Jira issues from multiple Jira Cloud portals into a single interface.
 
-The application addresses the inconvenience of navigating between separate Jira environments by providing a centralized place to retrieve, organize, search, and visualize relevant issue information.
+The application reduces the need to navigate between separate Jira environments by providing a centralized view of selected issues, their statuses, assignments, and other relevant information.
 
-Rather than replacing Jira's native capabilities, JiraPortalPulse acts as an independent monitoring layer that complements existing Jira Cloud environments.
+JiraPortalPulse uses configurable Jira connections and JQL queries to retrieve issue data. It then processes the returned records and presents them through a browser-based dashboard.
 
----
+## Background
+
+The project started with a practical problem: monitoring issues across multiple Jira portals required repeatedly opening different environments and reviewing their contents separately.
+
+Although each Jira portal provides its own issue tracking interface, switching between portals makes it harder to maintain a consolidated view.
+
+JiraPortalPulse addresses this inconvenience with a lightweight application that brings selected issue information together in one local workspace.
+
+The project is an independent personal initiative. Its creator determines its design, implementation, and development direction.
+
+## Problem Statement
+
+Working with multiple Jira portals can introduce several challenges:
+
+- **Fragmented information:** Each portal maintains its own issue inventory.
+- **Repeated navigation:** Users must switch between environments to review issues.
+- **Manual consolidation:** Comparing information across portals requires additional effort.
+- **Inconsistent visibility:** Different portal configurations can make consolidated monitoring difficult.
+- **Repetitive searches:** Users may need to execute similar queries in separate environments.
+
+## Objectives
+
+JiraPortalPulse aims to:
+
+1. Consolidate selected issues from multiple Jira Cloud portals.
+2. Provide a unified issue inventory.
+3. Support configurable portal connections and JQL queries.
+4. Normalize retrieved issue information.
+5. Present issue data through a centralized dashboard.
+6. Reduce repetitive navigation between Jira environments.
+7. Maintain a modular foundation for future development.
+
+## Key Capabilities
+
+- Multi-portal Jira Cloud integration.
+- Portal-specific configuration.
+- Configurable JQL queries.
+- Issue retrieval and normalization.
+- Consolidated issue inventory.
+- Search and filtering.
+- Dashboard summaries and visualizations.
+- Local snapshot persistence.
+
+The exact behavior of each capability depends on the current application configuration and implementation.
+
+## Scope
+
+JiraPortalPulse focuses on retrieving, organizing, and displaying Jira issue information.
+
+It complements Jira rather than replacing it. Jira Cloud remains the authoritative system for issue management.
+
+Unless a feature is explicitly implemented, JiraPortalPulse should not be assumed to support issue creation, editing, deletion, workflow transitions, or other write operations.
+
+## Technology Overview
+
+| Component | Technology |
+|---|---|
+| Backend language | Python |
+| Web framework | FastAPI |
+| ASGI server | Uvicorn |
+| Frontend | HTML, CSS, JavaScript |
+| Visualization | Chart.js |
+| External integration | Jira Cloud REST API |
+| Execution model | Local web application |
 
 ## Project Information
 
-| Attribute | Description |
+| Attribute | Value |
 |---|---|
-| Project Name | JiraPortalPulse |
+| Project | JiraPortalPulse |
 | Creator | Dewan |
 | GitHub | [[@dwndnt](https://github.com/dwndnt)](https://github.com/dwndnt) |
-| Repository | [[JiraPortalPulse](https://github.com/dwndnt/JiraPortalPulse)](https://github.com/dwndnt/JiraPortalPulse) |
-| Project Type | Independent Personal Software Project |
-| Application Type | Local Web Application |
-| Backend | Python / FastAPI |
-| Frontend | HTML, CSS, JavaScript |
-| Visualization | Chart.js |
-| Integration | Jira Cloud REST API |
-| Deployment Model | Local-first |
-
-## Overview
-
-JiraPortalPulse provides a consolidated monitoring experience across multiple independent Jira Cloud environments.
-
-Its architecture separates portal configuration, Jira integration, issue processing, data persistence, and frontend presentation.
-
-This approach allows information retrieved from different Jira portals to be processed through a common application workflow.
-
-## Key Features
-
-- Multi-portal Jira Cloud integration.
-- Configurable portal definitions.
-- Primary and secondary JQL query configurations.
-- Centralized issue inventory.
-- Issue normalization.
-- Overview and dashboard metrics.
-- Power BI and PBI request monitoring.
-- Search and filtering capabilities.
-- Local snapshot persistence.
-- Browser-based interface.
-
-## Why JiraPortalPulse?
-
-Monitoring multiple Jira portals can become repetitive when each environment must be accessed and reviewed independently.
-
-JiraPortalPulse was created to simplify this process through a unified local application.
-
-The project focuses on making distributed issue information easier to access and monitor without introducing unnecessary infrastructure complexity.
-
-## Technology Stack
-
-- Python
-- FastAPI
-- Uvicorn
-- HTML
-- CSS
-- JavaScript
-- Chart.js
-- Jira Cloud REST API
+| Repository | [[github.com/dwndnt/JiraPortalPulse](https://github.com/dwndnt/JiraPortalPulse)](https://github.com/dwndnt/JiraPortalPulse) |
+| Project type | Independent personal software project |
+| Application type | Local web application |
 
 ## Documentation
 
-| Documentation | Description |
-|---|---|
-| [[Project Overview & Motivation](https://github.com/dwndnt/JiraPortalPulse/wiki/Project-Overview-&-Motivation)](Project-Overview-&-Motivation) | Project background, motivation, and objectives |
-| [[System Architecture](https://github.com/dwndnt/JiraPortalPulse/wiki/System-Architecture)](System-Architecture) | High-level system design |
-| [[Features & Functionalities](https://github.com/dwndnt/JiraPortalPulse/wiki/Features-&-Functionalities)](Features-&-Functionalities) | Application capabilities |
-| [[Technical Documentation](https://github.com/dwndnt/JiraPortalPulse/wiki/Technical-Documentation)](Technical-Documentation) | Implementation and source structure |
-| [[Data Management & Processing](https://github.com/dwndnt/JiraPortalPulse/wiki/Data-Management-&-Processing)](Data-Management-&-Processing) | Data retrieval and processing |
-| [[Security & Privacy](https://github.com/dwndnt/JiraPortalPulse/wiki/Security-&-Privacy)](Security-&-Privacy) | Security architecture and privacy considerations |
-| [[Installation & Configuration](https://github.com/dwndnt/JiraPortalPulse/wiki/Installation-&-Configuration)](Installation-&-Configuration) | Setup and execution |
-| [[API Reference](https://github.com/dwndnt/JiraPortalPulse/wiki/API-Reference)](API-Reference) | Backend interfaces |
-| [[Database & Storage Architecture](https://github.com/dwndnt/JiraPortalPulse/wiki/Database-&-Storage-Architecture)](Database-&-Storage-Architecture) | Local persistence |
-| [[Limitations & Future Development](https://github.com/dwndnt/JiraPortalPulse/wiki/Limitations-&-Future-Development)](Limitations-&-Future-Development) | Known limitations and roadmap |
-| [[Author & Project Philosophy](https://github.com/dwndnt/JiraPortalPulse/wiki/Author-&-Project-Philosophy)](Author-&-Project-Philosophy) | Creator and development philosophy |
-
----
-
-*JiraPortalPulse — A simpler way to monitor multiple Jira environments through one local workspace.*
-
-Created independently by **Dewan (@dwndnt)**.
+- [[System Architecture](https://github.com/dwndnt/JiraPortalPulse/wiki/Home/System-Architecture)](System-Architecture)
+- [[Features & Functionalities](https://github.com/dwndnt/JiraPortalPulse/wiki/Home/Features-&-Functionalities)](Features-&-Functionalities)
+- [[Technical Documentation](https://github.com/dwndnt/JiraPortalPulse/wiki/Home/Technical-Documentation)](Technical-Documentation)
+- [[Data Management & Processing](https://github.com/dwndnt/JiraPortalPulse/wiki/Home/Data-Management-&-Processing)](Data-Management-&-Processing)
+- [[Security & Privacy](https://github.com/dwndnt/JiraPortalPulse/wiki/Home/Security-&-Privacy)](Security-&-Privacy)
+- [[Installation & Configuration](https://github.com/dwndnt/JiraPortalPulse/wiki/Home/Installation-&-Configuration)](Installation-&-Configuration)
+- [[API Reference](https://github.com/dwndnt/JiraPortalPulse/wiki/Home/API-Reference)](API-Reference)
+- [[Database & Storage](https://github.com/dwndnt/JiraPortalPulse/wiki/Home/Database-&-Storage)](Database-&-Storage)
+- [[Roadmap & Limitations](https://github.com/dwndnt/JiraPortalPulse/wiki/Home/Roadmap-&-Limitations)](Roadmap-&-Limitations)
+- [[Author](https://github.com/dwndnt/JiraPortalPulse/wiki/Home/Author)](Author)
