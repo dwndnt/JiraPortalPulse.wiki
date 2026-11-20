@@ -1,8 +1,6 @@
-# Author
+## Dewan Dinata
 
-## Dewan
-
-**Independent Software Developer & Creator of JiraPortalPulse**
+** System Analyst & Software Developer**
 
 GitHub: [[@dwndnt](https://github.com/dwndnt)](https://github.com/dwndnt)
 
