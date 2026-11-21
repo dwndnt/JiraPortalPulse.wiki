@@ -6,39 +6,60 @@ PortalPulse is engineered upon a robust, decoupled client-server architecture. I
 
 ## 2.1 High-Level Architecture Topology & Data Flow
 
-The diagram below illustrates the end-to-end component interaction, data flow pipelines, and synchronization boundaries within the PortalPulse ecosystem:
+The ASCII architectural schematic below illustrates the end-to-end component interaction, data flow pipelines, and synchronization boundaries within the PortalPulse ecosystem:
 
-`mermaid
-graph TD
-    subgraph External_Cloud ["Atlassian Jira Cloud Ecosystem"]
-        JiraA["Jira Portal — Site A<br/>REST API v3 / JQL"]
-        JiraB["Jira Portal — Site B<br/>REST API v3 / JQL"]
-        JiraC["Jira Portal — Site C<br/>REST API v3 / JQL"]
-    end
-
-    subgraph Local_Backend ["PortalPulse Backend (FastAPI / Python)"]
-        Client["JiraClient Connector<br/>- HTTP Basic Auth<br/>- nextPageToken Pagination"]
-        Scheduler["APScheduler Background Worker<br/>Interval: REFRESH_MINUTES"]
-        Service["Ticket Service<br/>- Normalization Engine<br/>- Deduplication & Merging"]
-        DB[(SQLite Persistence Layer<br/>data/jira_cache.db)]
-        API["FastAPI Gateway<br/>- /api/dashboard<br/>- /api/additional-dashboard<br/>- /api/refresh"]
-    end
-
-    subgraph Local_Frontend ["PortalPulse Frontend Client (Browser UI)"]
-        UI["Single-Page Application<br/>- HTML5 / Modern CSS3<br/>- Dynamic Chart.js Analytics<br/>- Client-side Live Search & Filters"]
-    end
-
-    JiraA -.->|HTTPS / REST v3| Client
-    JiraB -.->|HTTPS / REST v3| Client
-    JiraC -.->|HTTPS / REST v3| Client
-
-    Scheduler -->|Triggers Refresh| Service
-    Service -->|Executes Queries| Client
-    Client -->|Raw JSON Issues| Service
-    Service -->|Normalized Payload| DB
-    
-    API -->|Reads Snapshot| DB
-    UI -->|Async Fetch API| API
+`	ext
++-------------------------------------------------------------------------+
+|                      ATLASSIAN JIRA CLOUD ECOSYSTEM                     |
+|                                                                         |
+|  +--------------------+   +--------------------+   +-----------------+  |
+|  | Jira Portal Site A |   | Jira Portal Site B |   | Jira Portal C   |  |
+|  | (REST API v3 / JQL)|   | (REST API v3 / JQL)|   | (REST API v3)   |  |
+|  +---------+----------+   +---------+----------+   +--------+--------+  |
++------------|------------------------|-----------------------|-----------+
+             |                        |                       |
+             +------------------------+-----------------------+
+                                      | HTTPS (Basic Auth)
+                                      v
++-------------------------------------------------------------------------+
+|                  PORTALPULSE BACKEND (FastAPI / Python)                 |
+|                                                                         |
+|   +-----------------------------------------------------------------+   |
+|   |                      JiraClient Connector                       |   |
+|   |         - HTTP Basic Auth  |  - nextPageToken Pagination        |   |
+|   +---------------------------------+-------------------------------+   |
+|                                     |                                   |
+|   +---------------------------------+-------------------------------+   |
+|   |               APScheduler Background Worker Thread              |   |
+|   |               (Configured Interval: REFRESH_MINUTES)            |   |
+|   +---------------------------------+-------------------------------+   |
+|                                     |                                   |
+|   +---------------------------------+-------------------------------+   |
+|   |                        Ticket Service Engine                    |   |
+|   |          - Data Normalization  |  - Deduplication & Merging     |   |
+|   +---------------------------------+-------------------------------+   |
+|                                     |                                   |
+|   +---------------------------------+-------------------------------+   |
+|   |                    SQLite Persistence Layer                     |   |
+|   |                    (data/jira_cache.db Storage)                 |   |
+|   +---------------------------------+-------------------------------+   |
+|                                     |                                   |
+|   +---------------------------------+-------------------------------+   |
+|   |                       FastAPI Gateway Server                    |   |
+|   |     (/api/dashboard, /api/additional-dashboard, /api/refresh)   |   |
+|   +---------------------------------+-------------------------------+   |
++-------------------------------------|-----------------------------------+
+                                      | JSON API Responses
+                                      v
++-------------------------------------------------------------------------+
+|                  PORTALPULSE FRONTEND CLIENT (Browser UI)               |
+|                                                                         |
+|   +-----------------------------------------------------------------+   |
+|   |                    Single-Page Application                      |   |
+|   |  - HTML5 / Modern CSS3 Dark UI  |  - Dynamic Chart.js Analytics   |   |
+|   |  - Client-side Live Search      |  - Instant Multi-Criteria Filters|   |
+|   +-----------------------------------------------------------------+   |
++-------------------------------------------------------------------------+
 `
 
 ---
