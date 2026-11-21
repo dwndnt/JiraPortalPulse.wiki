@@ -1,5 +1,3 @@
-# PortalPulse Wiki — Home
-
 Welcome to the official documentation wiki for **PortalPulse**, a high-performance local Jira monitoring dashboard designed for individual engineers, system analysts, and technical leads who manage multiple Jira portals.
 
 ---
