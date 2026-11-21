@@ -9,15 +9,14 @@ PortalPulse is engineered upon a robust, decoupled client-server architecture de
 The architectural layers, protocols, and data pathways within the application are structured as follows:
 
 | Layer / Component | Technology / Protocol | Primary Responsibility |
-| :--- | :--- | :--- |
-| **External Jira Cloud** | Atlassian REST API v3 / JQL | Source systems for project issues (SITE_A, SITE_B, SITE_C). |
-| **Data Connector** | equests / HTTP Basic Auth | Secure communication, credential management, and 
-extPageToken pagination. |
-| **Sync Scheduler** | APScheduler (Background Worker) | Periodic background synchronization governed by REFRESH_MINUTES. |
-| **Normalization Engine** | Python Business Logic | Data transformation, field mapping, deduplication, and snapshot building. |
-| **Persistence Store** | SQLite (jira_cache.db) | Atomic local caching for instantaneous data retrieval. |
-| **API Gateway** | FastAPI (pp.py) | RESTful endpoint routing (/api/dashboard, /api/refresh, etc.). |
-| **Frontend Client** | HTML5, Modern CSS3, Chart.js | Single-page application UI, real-time filtering, and visual analytics. |
+|:---|:---|:---|
+| External Jira Cloud | REST API v3 / JQL | Source systems for project issues (SITE_A, SITE_B, SITE_C). |
+| Data Connector | Python Requests / Basic Auth | Secure communication, credential management, and pagination. |
+| Sync Scheduler | APScheduler Worker | Periodic background synchronization governed by REFRESH_MINUTES. |
+| Normalization Engine | Python Business Logic | Data transformation, field mapping, deduplication, and snapshot building. |
+| Persistence Store | SQLite (jira_cache.db) | Atomic local caching for instantaneous data retrieval. |
+| API Gateway | FastAPI (pp.py) | RESTful endpoint routing (/api/dashboard, /api/refresh, etc.). |
+| Frontend Client | HTML5, CSS3, Chart.js | Single-page application UI, real-time filtering, and visual analytics. |
 
 ---
 
