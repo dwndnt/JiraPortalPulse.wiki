@@ -11,14 +11,14 @@ The diagram below illustrates the end-to-end component interaction, data flow pi
 `mermaid
 graph TD
     subgraph External_Cloud ["Atlassian Jira Cloud Ecosystem"]
-        JiraA["Jira Portal — Site A<br/>(REST API v3 / JQL)"]
-        JiraB["Jira Portal — Site B<br/>(REST API v3 / JQL)"]
-        JiraC["Jira Portal — Site C<br/>(REST API v3 / JQL)"]
+        JiraA["Jira Portal — Site A<br/>REST API v3 / JQL"]
+        JiraB["Jira Portal — Site B<br/>REST API v3 / JQL"]
+        JiraC["Jira Portal — Site C<br/>REST API v3 / JQL"]
     end
 
     subgraph Local_Backend ["PortalPulse Backend (FastAPI / Python)"]
         Client["JiraClient Connector<br/>- HTTP Basic Auth<br/>- nextPageToken Pagination"]
-        Scheduler["APScheduler Background Worker<br/>(Configured Interval: REFRESH_MINUTES)"]
+        Scheduler["APScheduler Background Worker<br/>Interval: REFRESH_MINUTES"]
         Service["Ticket Service<br/>- Normalization Engine<br/>- Deduplication & Merging"]
         DB[(SQLite Persistence Layer<br/>data/jira_cache.db)]
         API["FastAPI Gateway<br/>- /api/dashboard<br/>- /api/additional-dashboard<br/>- /api/refresh"]
@@ -28,7 +28,6 @@ graph TD
         UI["Single-Page Application<br/>- HTML5 / Modern CSS3<br/>- Dynamic Chart.js Analytics<br/>- Client-side Live Search & Filters"]
     end
 
-    %% Data Flow Connections
     JiraA -.->|HTTPS / REST v3| Client
     JiraB -.->|HTTPS / REST v3| Client
     JiraC -.->|HTTPS / REST v3| Client
