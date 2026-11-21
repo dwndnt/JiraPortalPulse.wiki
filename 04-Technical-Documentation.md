@@ -1,29 +1,31 @@
 ﻿# 4. Technical Documentation
 
-PortalPulse is structured following clean architectural patterns, separating concerns between asynchronous backend routing, data persistence, and a dynamic single-page frontend interface.
+PortalPulse is structured following clean architectural patterns, maintaining a strict separation of concerns between asynchronous backend routing, local data persistence, and a dynamic single-page frontend interface.
 
 ---
 
-## 4.1 Complete Repository Directory Tree
+## 4.1 Complete Repository Directory Structure
 
-`	ext
+The project follows a modular file organization, grouping connectors, business logic services, and frontend assets into clean, dedicated directories:
+
+`
 PortalPulse/
-├── app.py                      # FastAPI application entrypoint & ASGI router
-├── config.py                   # Environment configuration loader & JQL mapper
-├── requirements.txt            # Python package dependencies manifest
-├── run_windows.bat             # Windows execution convenience batch script
-├── data/
-│   └── jira_cache.db           # Local SQLite database cache (auto-generated)
-├── connectors/
-│   └── jira_client.py          # Atlassian Jira REST API v3 client wrapper
-├── services/
-│   ├── db.py                   # SQLite database connection & snapshot persistence
-│   ├── sync_service.py         # APScheduler background synchronization manager
-│   └── ticket_service.py       # Data normalization, deduplication & business logic
-└── frontend/
-    ├── index.html              # Single-page application HTML skeleton & layout
-    ├── dashboard.js            # Frontend client controller & Chart.js renderer
-    └── dashboard.css           # Modern dark-mode enterprise stylesheet
+├── 📄 app.py                     # FastAPI application entrypoint & ASGI router
+├── 📄 config.py                  # Environment configuration loader & JQL mapper
+├── 📄 requirements.txt           # Python package dependencies manifest
+├── 📄 run_windows.bat            # Windows execution convenience batch script
+├── 📁 data/
+│   └── 🗄️ jira_cache.db          # Local SQLite database cache (auto-generated)
+├── 📁 connectors/
+│   └── 🔌 jira_client.py         # Atlassian Jira REST API v3 client wrapper
+├── 📁 services/
+│   ├── 🗄️ db.py                  # SQLite database connection & snapshot persistence
+│   ├── ⏱️ sync_service.py        # APScheduler background synchronization manager
+│   └── ⚙️ ticket_service.py      # Data normalization, deduplication & business logic
+└── 📁 frontend/
+    ├── 🌐 index.html             # Single-page application HTML skeleton & layout
+    ├── 📊 dashboard.js           # Frontend client controller & Chart.js renderer
+    └── 🎨 dashboard.css          # Modern dark-mode enterprise stylesheet
 `
 
 ---
