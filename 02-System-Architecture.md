@@ -1,91 +1,52 @@
 ﻿# 2. System Architecture
 
-PortalPulse is engineered upon a robust, decoupled client-server architecture. It is specifically designed to guarantee low latency, robust fault tolerance, and absolute local control when aggregating multi-portal Atlassian Jira environments.
+PortalPulse is engineered upon a robust, decoupled client-server architecture designed for low latency, fault tolerance, and absolute local control across multiple Atlassian Jira environments.
 
 ---
 
-## 2.1 High-Level Architecture Topology & Data Flow
+## 2.1 System Architecture Topology
 
-The ASCII architectural schematic below illustrates the end-to-end component interaction, data flow pipelines, and synchronization boundaries within the PortalPulse ecosystem:
+The schematic below outlines the core layers and data communication pathways within the application:
 
-`	ext
-+-------------------------------------------------------------------------+
-|                      ATLASSIAN JIRA CLOUD ECOSYSTEM                     |
-|                                                                         |
-|  +--------------------+   +--------------------+   +-----------------+  |
-|  | Jira Portal Site A |   | Jira Portal Site B |   | Jira Portal C   |  |
-|  | (REST API v3 / JQL)|   | (REST API v3 / JQL)|   | (REST API v3)   |  |
-|  +---------+----------+   +---------+----------+   +--------+--------+  |
-+------------|------------------------|-----------------------|-----------+
-             |                        |                       |
-             +------------------------+-----------------------+
-                                      | HTTPS (Basic Auth)
-                                      v
-+-------------------------------------------------------------------------+
-|                  PORTALPULSE BACKEND (FastAPI / Python)                 |
-|                                                                         |
-|   +-----------------------------------------------------------------+   |
-|   |                      JiraClient Connector                       |   |
-|   |         - HTTP Basic Auth  |  - nextPageToken Pagination        |   |
-|   +---------------------------------+-------------------------------+   |
-|                                     |                                   |
-|   +---------------------------------+-------------------------------+   |
-|   |               APScheduler Background Worker Thread              |   |
-|   |               (Configured Interval: REFRESH_MINUTES)            |   |
-|   +---------------------------------+-------------------------------+   |
-|                                     |                                   |
-|   +---------------------------------+-------------------------------+   |
-|   |                        Ticket Service Engine                    |   |
-|   |          - Data Normalization  |  - Deduplication & Merging     |   |
-|   +---------------------------------+-------------------------------+   |
-|                                     |                                   |
-|   +---------------------------------+-------------------------------+   |
-|   |                    SQLite Persistence Layer                     |   |
-|   |                    (data/jira_cache.db Storage)                 |   |
-|   +---------------------------------+-------------------------------+   |
-|                                     |                                   |
-|   +---------------------------------+-------------------------------+   |
-|   |                       FastAPI Gateway Server                    |   |
-|   |     (/api/dashboard, /api/additional-dashboard, /api/refresh)   |   |
-|   +---------------------------------+-------------------------------+   |
-+-------------------------------------|-----------------------------------+
-                                      | JSON API Responses
-                                      v
-+-------------------------------------------------------------------------+
-|                  PORTALPULSE FRONTEND CLIENT (Browser UI)               |
-|                                                                         |
-|   +-----------------------------------------------------------------+   |
-|   |                    Single-Page Application                      |   |
-|   |  - HTML5 / Modern CSS3 Dark UI  |  - Dynamic Chart.js Analytics   |   |
-|   |  - Client-side Live Search      |  - Instant Multi-Criteria Filters|   |
-|   +-----------------------------------------------------------------+   |
-+-------------------------------------------------------------------------+
+`
+[ Jira Cloud (Site A) ] ──┐
+[ Jira Cloud (Site B) ] ──┼──> [ JiraClient Connector ] ──> [ APScheduler / Ticket Service ]
+[ Jira Cloud (Site C) ] ──┘             │                                │
+                                        v                                v
+                             [ REST API v3 / Basic Auth ]    [ SQLite Cache (jira_cache.db) ]
+                                                                        │
+                                                                        v
+                                                             [ FastAPI Backend Gateway ]
+                                                                        │
+                                                                        v
+                                                             [ Frontend Browser UI ]
+                                                             (HTML5, CSS3, Chart.js)
 `
 
 ---
 
 ## 2.2 Detailed Subsystem Breakdown
 
-### A. API Gateway & Application Core (pp.py)
-* Built upon **FastAPI**, providing high-performance asynchronous request handling and automatic OpenAPI specification generation.
-* Manages application lifecycle events (startup and shutdown) to seamlessly initialize and terminate background worker threads.
-* Serves static frontend assets and exposes RESTful JSON endpoints for client consumption.
+### 1. FastAPI Backend Gateway (pp.py)
+* Asynchronous RESTful routing and endpoint management.
+* Handles HTTP requests for dashboard data, additional requests, and manual refreshes.
+* Manages server startup and shutdown hooks for background worker threads.
 
-### B. Background Synchronization Service (sync_service.py & 	icket_service.py)
-* Powered by **APScheduler**, running an independent background thread that executes efresh_all() at configurable intervals (REFRESH_MINUTES).
-* Eliminates the need for manual polling by ensuring local caches are proactively updated in the background.
-* Gracefully handles connection timeouts or partial site failures, logging warnings into error buffers without crashing the server.
+### 2. Background Synchronization Service (sync_service.py)
+* Powered by **APScheduler**.
+* Periodically invokes efresh_all() at configured intervals (REFRESH_MINUTES).
+* Decouples remote Jira polling from user interface interactions.
 
-### C. Jira Connector & Pagination Engine (jira_client.py)
-* Implements secure HTTP Basic Authentication using ATLASSIAN_EMAIL and ATLASSIAN_API_TOKEN.
-* Communicates exclusively with Atlassian REST API v3 endpoints (/rest/api/3/search/jql).
-* Automatically manages pagination via 
-extPageToken traversal, ensuring large project inventories (thousands of issues) are fully retrieved without truncation.
+### 3. Jira Connector & Pagination Engine (jira_client.py)
+* Authenticates requests via HTTP Basic Auth (ATLASSIAN_EMAIL and ATLASSIAN_API_TOKEN).
+* Interacts with Atlassian REST API v3 search endpoints (/rest/api/3/search/jql).
+* Automates 
+extPageToken iteration to prevent result truncation.
 
-### D. Local Persistence Layer (db.py)
-* Utilizes **SQLite** (data/jira_cache.db) as a lightweight, zero-configuration local database.
-* Stores point-in-time synchronization snapshots in atomic JSON text columns alongside metadata (efreshed_at, error logs, query statistics).
-* Guarantees instantaneous read performance for client requests, isolating the UI from remote network latency.
+### 4. Local Persistence Layer (db.py)
+* Zero-configuration SQLite database (data/jira_cache.db).
+* Stores point-in-time serialized JSON snapshots of normalized tickets.
+* Ensures instantaneous read speeds for client-side queries.
 
 ---
 *Maintained by **Dewan Dinata — System Analyst***
