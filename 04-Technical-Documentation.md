@@ -4,29 +4,24 @@ PortalPulse is structured following clean architectural patterns, maintaining a 
 
 ---
 
-## 4.1 Complete Repository Directory Structure
+## 4.1 Complete Repository Structure & File Manifest
 
 The project follows a modular file organization, grouping connectors, business logic services, and frontend assets into clean, dedicated directories:
 
-`
-PortalPulse/
-├── 📄 app.py                     # FastAPI application entrypoint & ASGI router
-├── 📄 config.py                  # Environment configuration loader & JQL mapper
-├── 📄 requirements.txt           # Python package dependencies manifest
-├── 📄 run_windows.bat            # Windows execution convenience batch script
-├── 📁 data/
-│   └── 🗄️ jira_cache.db          # Local SQLite database cache (auto-generated)
-├── 📁 connectors/
-│   └── 🔌 jira_client.py         # Atlassian Jira REST API v3 client wrapper
-├── 📁 services/
-│   ├── 🗄️ db.py                  # SQLite database connection & snapshot persistence
-│   ├── ⏱️ sync_service.py        # APScheduler background synchronization manager
-│   └── ⚙️ ticket_service.py      # Data normalization, deduplication & business logic
-└── 📁 frontend/
-    ├── 🌐 index.html             # Single-page application HTML skeleton & layout
-    ├── 📊 dashboard.js           # Frontend client controller & Chart.js renderer
-    └── 🎨 dashboard.css          # Modern dark-mode enterprise stylesheet
-`
+| File / Directory Path | Component Type | Primary Technical Responsibility |
+|:---|:---|:---|
+| **pp.py** | FastAPI Entrypoint | ASGI application initialization, HTTP routing, and server lifecycle hooks. |
+| **config.py** | Configuration Manager | Loads .env environment variables and builds dynamic JQL query maps. |
+| **equirements.txt** | Dependency Manifest | Lists required third-party Python packages (astapi, uvicorn, equests, etc.). |
+| **un_windows.bat** | Execution Script | Windows convenience batch script for rapid local application launch. |
+| **data/jira_cache.db** | SQLite Database | Local point-in-time snapshot cache for instantaneous data retrieval. |
+| **connectors/jira_client.py** | REST API Connector | Atlassian Jira v3 HTTP client wrapper with Basic Auth & pagination handling. |
+| **services/db.py** | Persistence Service | Manages SQLite connection pooling and atomic JSON snapshot writes. |
+| **services/sync_service.py** | Background Scheduler | APScheduler worker orchestrating automated background sync intervals. |
+| **services/ticket_service.py** | Business Logic Engine | Normalizes raw Jira responses, deduplicates keys, and computes metrics. |
+| **rontend/index.html** | SPA Skeleton | Single-page application HTML layout embedding Chart.js and Tailwind/CSS. |
+| **rontend/dashboard.js** | Client Controller | Asynchronous fetch controller, chart rendering engine, and live search. |
+| **rontend/dashboard.css** | Enterprise Stylesheet | Modern dark-mode design system utilizing CSS custom properties and grid layouts. |
 
 ---
 
